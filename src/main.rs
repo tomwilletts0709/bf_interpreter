@@ -29,8 +29,20 @@ fn simpleinterp(code: &[u8]) {
             }
             b'[' => {
                     if tape[dataptr] == 0 {
-
+                        let mut bracket_nesting = 1;
+                        while bracket_nesting > 0 {
+                        pc += 1;
+                        if code[pc] == b'['{
+                            bracket_nesting += 1;
+                            }
+                        if code[pc] == b']' {
+                            bracket_nesting -=1;
+                            }
+                        }
                     }
+                }
+            b']' => {
+                    if tape[dataptr] == 1 {}
                 }
          
             _ => {}
