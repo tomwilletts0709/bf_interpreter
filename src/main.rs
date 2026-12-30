@@ -24,8 +24,9 @@ fn simpleinterp(code: &[u8]) {
             b'-' => tape[dataptr] = tape[dataptr].wrapping_sub(1),
             b'.' => tape[dataptr] = print!("{}", tape[dataptr] as char)
             b',' => {
-                use std::io::Read; 
-                std::io::stdin().read_exact(&mut buf);
+                let mut buf = [0u8; 1]
+                if io::stdin().read_exact(&mut buf).is_ok;
+                    tape[dataptr] = buf[0];
             }
             b'[' => {
                     if tape[dataptr] == 0 {
@@ -42,7 +43,10 @@ fn simpleinterp(code: &[u8]) {
                     }
                 }
             b']' => {
-                    if tape[dataptr] == 1 {}
+                    if tape[dataptr] == 1 {
+                        let mut bracket_nesting = 1;
+                        while brakced_nesting 
+                    }
                 }
          
             _ => {}
