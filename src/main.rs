@@ -43,7 +43,7 @@ fn simpleinterp(code: &[u8]) {
                 }
             }
             b']' => {
-                if tape[dataptr] == 0 {
+                if tape[dataptr] != 0 {
                     let mut bracket_nesting = 1;
                     while bracket_nesting > 0 {
                         pc -= 1;
