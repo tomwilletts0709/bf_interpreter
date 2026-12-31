@@ -1,3 +1,4 @@
+use std::env;
 use std::fs;
 use std::io;
 use std::io::Read;
@@ -5,7 +6,8 @@ use std::io::Read;
 const MEMORY_SIZE: usize = 3000;
 
 fn main() -> Result<(), io::Error> {
-    let code = fs::read("hello.bf")?;
+    let path = env::args().nth(1).unwrap_or("hello.bf".to_string());
+    let code = fs::read(path)?;
     simpleinterp(&code);
     Ok(())
 }
