@@ -1,7 +1,6 @@
 use std::fs;
 use std::io;
 use std::io::Read;
-//std::env::args()
 
 const MEMORY_SIZE: usize = 3000;
 
@@ -22,33 +21,41 @@ fn simpleinterp(code: &[u8]) {
             b'<' => dataptr -= 1,
             b'+' => tape[dataptr] = tape[dataptr].wrapping_add(1),
             b'-' => tape[dataptr] = tape[dataptr].wrapping_sub(1),
-            b'.' => tape[dataptr] = print!("{}", tape[dataptr] as char)
+            b'.' => print!("{}", tape[dataptr] as char),
             b',' => {
-                let mut buf = [0u8; 1]
-                if io::stdin().read_exact(&mut buf).is_ok;
+                let mut buf = [0u8; 1];
+                if io::stdin().read_exact(&mut buf).is_ok() {
                     tape[dataptr] = buf[0];
+                }
             }
             b'[' => {
-                    if tape[dataptr] == 0 {
-                        let mut bracket_nesting = 1;
-                        while bracket_nesting > 0 {
+                if tape[dataptr] == 0 {
+                    let mut bracket_nesting = 1;
+                    while bracket_nesting > 0 {
                         pc += 1;
-                        if code[pc] == b'['{
+                        if code[pc] == b'[' {
                             bracket_nesting += 1;
-                            }
+                        }
                         if code[pc] == b']' {
-                            bracket_nesting -=1;
-                            }
+                            bracket_nesting -= 1;
                         }
                     }
                 }
+            }
             b']' => {
-                    if tape[dataptr] == 1 {
-                        let mut bracket_nesting = 1;
-                        while brakced_nesting 
+                if tape[dataptr] == 0 {
+                    let mut bracket_nesting = 1;
+                    while bracket_nesting > 0 {
+                        pc -= 1;
+                        if code[pc] == b']' {
+                            bracket_nesting += 1;
+                        }
+                        if code[pc] == b'[' {
+                            bracket_nesting -= 1;
+                        }
                     }
                 }
-         
+            }
             _ => {}
         }
         pc += 1;
